@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Little World of Sharanya 🎀 — Happy 13th Birthday!</title>
+
+  <!-- Google Fonts: Quicksand, Nunito, Dancing Script & Pacifico -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       MOBILE-FIRST DESIGN TOKENS & PASTEL PALETTE
+       ========================================================================== */
+    :root {
+      --blush: #FAD2E1;
+      --blush-deep: #F4A9C4;
+      --lavender: #E2D4F0;
+      --lavender-deep: #C6A9E4;
+      --cream: #FFF9F3;
+      --butter: #FFF1C1;
+      --gold: #E6C27A;
+      --gold-deep: #C99A45;
+      --mint: #D4F0E0;
+      --sky: #D6EAF8;
+      --rose-ink: #C96A88;
+      --ink: #3E2F3A;
+      --ink-soft: #755E6F;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: 'Quicksand', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, #FFF5F8 0%, #F5EEFC 45%, #FFF9F0 100%);
+      background-attachment: fixed;
+      touch-action: manipulation;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-display {
+      font-family: 'Pacifico', cursive;
+    }
+
+    /* Centered Mobile-First App Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 250, 246, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        box-shadow: 0 24px 60px -12px rgba(154, 114, 140, 0.22);
+        border-left: 1px solid rgba(255, 255, 255, 0.85);
+        border-right: 1px solid rgba(255, 255, 255, 0.85);
+      }
+    }
+
+    /* Soft Pastel Cards */
+    .pastel-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      box-shadow: 0 10px 28px -10px rgba(178, 126, 154, 0.22);
+    }
+
+    /* Thumb-Friendly Buttons (min-height 48px) */
+    .btn-primary {
+      min-height: 48px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      background: linear-gradient(135deg, #FAD2E1 0%, #E2D4F0 55%, #FFF1C1 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(201, 106, 136, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(201, 106, 136, 0.28);
+      box-shadow: 0 4px 12px -4px rgba(178, 126, 154, 0.18);
+      transition: transform 0.18s ease, background 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    /* Floating Background Sparkles & Hearts */
+    @keyframes floatAmbient {
+      0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.55; }
+      50% { transform: translateY(-12px) rotate(6deg); opacity: 0.9; }
+    }
+
+    .ambient-float {
+      animation: floatAmbient var(--dur, 5s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    /* Chapter Panel Fade-In */
+    .chapter-panel {
+      animation: fadeSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       BALLOONS (2x3 Mobile Grid)
+       ========================================================================== */
+    @keyframes bobBalloon {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    .balloon-wrap {
+      animation: bobBalloon var(--b-dur, 3.6s) ease-in-out infinite;
+      animation-delay: var(--b-del, 0s);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    @keyframes popBurst {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.25); opacity: 0.85; }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    .balloon-popped-anim {
+      animation: popBurst 0.28s ease-out forwards !important;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       PURE CSS 13-CANDLE BIRTHDAY CAKE
+       ========================================================================== */
+    .cake-stage {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding-top: 72px;
+      padding-bottom: 12px;
+    }
+
+    .candles-row {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 248px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      z-index: 20;
+    }
+
+    .candle {
+      position: relative;
+      width: 10px;
+      height: 44px;
+      border-radius: 5px 5px 2px 2px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF 0px,
+        #FFFFFF 4px,
+        var(--c-stripe, #FAD2E1) 4px,
+        var(--c-stripe, #FAD2E1) 8px
+      );
+      border: 1px solid rgba(201, 106, 136, 0.35);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease;
+    }
+
+    .candle::before {
+      /* Larger invisible tap target for fingers */
+      content: "";
+      position: absolute;
+      inset: -14px -4px -4px -4px;
+    }
+
+    .candle:nth-child(even) {
+      height: 36px;
+    }
+
+    .candle-wick {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 6px;
+      background: #4B3A42;
+      border-radius: 2px;
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      50% { transform: translateX(-50%) scale(1.12, 0.92) rotate(3deg); }
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 17px;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 68%, #FFFDF0 15%, #FFD166 55%, #FF8C42 100%);
+      box-shadow: 0 0 10px 3px rgba(255, 200, 90, 0.72);
+      animation: flicker 0.75s ease-in-out infinite;
+    }
+
+    .candle.out .candle-flame {
+      display: none;
+    }
+
+    @keyframes puffSmoke {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.75; }
+      100% { transform: translate(-50%, -26px) scale(1.8); opacity: 0; }
+    }
+
+    .smoke-puff {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(180, 170, 185, 0.65);
+      pointer-events: none;
+      animation: puffSmoke 0.85s ease-out forwards;
+    }
+
+    .cake-top-tier {
+      position: relative;
+      width: 244px;
+      height: 68px;
+      margin: 0 auto;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(180deg, #FFF3C4 0%, #FFD6BA 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(201, 106, 136, 0.16);
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .cake-drip-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: #FFFFFF;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .cake-bottom-tier {
+      position: relative;
+      width: 288px;
+      height: 84px;
+      margin: -4px auto 0;
+      border-radius: 14px 14px 18px 18px;
+      background: linear-gradient(180deg, #FAD2E1 0%, #F4A9C4 100%);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(201, 106, 136, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9;
+    }
+
+    .cake-plate {
+      width: 316px;
+      height: 18px;
+      margin: -6px auto 0;
+      border-radius: 50%;
+      background: linear-gradient(90deg, #E2D4F0, #FFFFFF, #FAD2E1);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 8px 18px -6px rgba(130, 96, 120, 0.28);
+    }
+
+    /* ==========================================================================
+       3D FLIP CARDS (2 cols mobile, 3 cols >= 420px)
+       ========================================================================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (min-width: 420px) {
+      .flip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 152px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 10px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px solid #FFFFFF;
+      box-shadow: 0 6px 16px -6px rgba(166, 120, 148, 0.24);
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #FFFFFF;
+    }
+
+    /* Cozy Lined Letter Stationery */
+    .letter-paper {
+      background-color: #FFFDF9;
+      background-image: linear-gradient(to bottom, transparent 29px, rgba(201, 106, 136, 0.14) 30px);
+      background-size: 100% 30px;
+      line-height: 30px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(201, 106, 136, 0.22);
+      box-shadow: inset 0 2px 10px rgba(230, 194, 122, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Subtle Floating Background Sparkles & Hearts -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <span class="ambient-float absolute top-8 left-4 text-lg" style="--dur: 5.2s; --del: 0s;">✨</span>
+    <span class="ambient-float absolute top-24 right-5 text-base" style="--dur: 6s; --del: 1s;">💗</span>
+    <span class="ambient-float absolute top-1/2 left-3 text-sm" style="--dur: 4.8s; --del: 0.5s;">🌸</span>
+    <span class="ambient-float absolute bottom-28 right-4 text-lg" style="--dur: 5.6s; --del: 1.6s;">⭐</span>
+    <span class="ambient-float absolute bottom-12 left-6 text-base" style="--dur: 6.2s; --del: 0.8s;">🎀</span>
+  </div>
+
+  <!-- Centered Mobile-First App Shell -->
+  <div class="app-shell">
+
+    <!-- Persistent Top Header: Title, Progress Bar & Floating Music Toggle -->
+    <header class="sticky top-0 z-40 px-4 pt-3 pb-2 bg-[#FFFAF6]/85 backdrop-blur-md border-b border-white/80">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-9 h-9 shrink-0 rounded-full bg-gradient-to-br from-[#FAD2E1] via-[#FFF1C1] to-[#E2D4F0] border-2 border-white shadow-sm flex items-center justify-center text-base">
+            🎀
+          </span>
+          <div class="min-w-0">
+            <h1 class="font-display text-sm leading-tight text-[#3E2F3A] truncate">The Little World of Sharanya</h1>
+            <p class="text-[11px] font-semibold text-[#755E6F]" id="header-chapter-label">Chapter 1 of 6 • Welcome</p>
+          </div>
+        </div>
+
+        <!-- Top-Right Floating Music Box Toggle -->
+        <button
+          id="music-toggle-btn"
+          onclick="toggleMusic()"
+          aria-label="Play or pause Happy Birthday music"
+          class="shrink-0 h-11 px-3 rounded-full bg-white/95 border border-[#FAD2E1] shadow-sm flex items-center gap-1.5 text-xs font-bold text-[#3E2F3A] active:scale-95 transition cursor-pointer"
+        >
+          <span id="music-icon" class="text-sm">🎵</span>
+          <span id="music-text">Play</span>
+        </button>
+      </div>
+
+      <!-- Smooth Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-[#FAD2E1]/40 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#F4A9C4] via-[#C6A9E4] to-[#E6C27A] transition-all duration-500" style="width: 16.6%;"></div>
+      </div>
+
+      <!-- Quick Step Dots Navigation -->
+      <nav aria-label="Chapter steps" class="mt-2 flex items-center justify-between gap-1">
+        <button onclick="goToChapter(1)" data-step="1" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">1</button>
+        <button onclick="goToChapter(2)" data-step="2" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">2</button>
+        <button onclick="goToChapter(3)" data-step="3" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">3</button>
+        <button onclick="goToChapter(4)" data-step="4" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">4</button>
+        <button onclick="goToChapter(5)" data-step="5" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">5</button>
+        <button onclick="goToChapter(6)" data-step="6" class="step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer">💌</button>
+      </nav>
+    </header>
+
+    <!-- Main Scrollable Chapter Content -->
+    <main class="flex-1 px-4 py-5 flex flex-col">
+
+      <!-- ====================================================================
+           CHAPTER 1: WELCOME & LIVE IST COUNTDOWN
+           ==================================================================== -->
+      <section id="chapter-1" class="chapter-panel flex-1 flex flex-col justify-center gap-4">
+        <div class="pastel-card p-6 text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFF1C1] border border-white text-[11px] font-bold uppercase tracking-wider text-[#755E6F] mb-3">
+            December 21, 2026 • IST
+          </span>
+
+          <!-- Pre-Midnight Countdown View -->
+          <div id="countdown-wrapper">
+            <p class="text-sm font-bold text-[#C96A88] uppercase tracking-wider mb-1">
+              Almost Your Birthday! ✨
+            </p>
+            <h2 class="font-script text-4xl font-bold text-[#3E2F3A] leading-tight">
+              For Sharanya ♡
+            </h2>
+            <p class="mt-2 text-sm text-[#755E6F] font-medium">
+              Counting down every second until you officially turn 13!
+            </p>
+
+            <!-- Fluid 4-Column Countdown Grid -->
+            <div class="grid grid-cols-4 gap-2 my-6">
+              <div class="rounded-2xl py-3 px-1 bg-gradient-to-b from-[#FFF9F3] to-[#FFF1C1]/70 border border-white shadow-sm">
+                <div id="cd-days" class="text-2xl font-extrabold text-[#3E2F3A] leading-none">00</div>
+                <div class="text-[10px] font-bold uppercase tracking-wide text-[#755E6F] mt-1">Days</div>
+              </div>
+              <div class="rounded-2xl py-3 px-1 bg-gradient-to-b from-[#FFF9F3] to-[#FAD2E1]/70 border border-white shadow-sm">
+                <div id="cd-hours" class="text-2xl font-extrabold text-[#3E2F3A] leading-none">00</div>
+                <div class="text-[10px] font-bold uppercase tracking-wide text-[#755E6F] mt-1">Hrs</div>
+              </div>
+              <div class="rounded-2xl py-3 px-1 bg-gradient-to-b from-[#FFF9F3] to-[#E2D4F0]/70 border border-white shadow-sm">
+                <div id="cd-minutes" class="text-2xl font-extrabold text-[#3E2F3A] leading-none">00</div>
+                <div class="text-[10px] font-bold uppercase tracking-wide text-[#755E6F] mt-1">Min</div>
+              </div>
+              <div class="rounded-2xl py-3 px-1 bg-gradient-to-b from-[#FFF9F3] to-[#D6EAF8]/80 border border-white shadow-sm">
+                <div id="cd-seconds" class="text-2xl font-extrabold text-[#C96A88] leading-none">00</div>
+                <div class="text-[10px] font-bold uppercase tracking-wide text-[#755E6F] mt-1">Sec</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-[#755E6F] italic">
+              Unlocks with extra confetti at 12:00 AM IST tonight 🎀
+            </p>
+          </div>
+
+          <!-- Midnight / Post-Midnight Celebration Banner -->
+          <div id="birthday-banner" class="hidden py-3">
+            <div class="text-4xl mb-2">🎂🎉🎀</div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-[#C96A88]">
+              IT'S OFFICIAL • DECEMBER 21ST!
+            </p>
+            <h2 class="font-display text-3xl text-[#3E2F3A] leading-snug mt-2">
+              Happy 13th Birthday, Sharanya!
+            </h2>
+            <p class="mt-2.5 text-sm text-[#755E6F] font-medium">
+              Welcome to your official teen era—made with love, laughter, and peak chaos just for you.
+            </p>
+          </div>
+        </div>
+
+        <button onclick="startJourney()" class="btn-primary">
+          Open Your Surprise ✨ →
+        </button>
+
+        <p class="text-center text-xs text-[#755E6F]">
+          Tap <strong>🎵 Play</strong> at the top right for music box vibes!
+        </p>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 2: BALLOON POPPING SURPRISE (6 BALLOONS, 2x3 MOBILE GRID)
+           ==================================================================== -->
+      <section id="chapter-2" class="chapter-panel hidden flex-1 flex flex-col gap-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FAD2E1]/80 text-[11px] font-bold text-[#3E2F3A] mb-1.5">
+            Chapter 2 • Tap To Pop!
+          </span>
+          <h2 class="font-display text-2xl text-[#3E2F3A]">Pop Your Balloons 🎈</h2>
+          <p class="text-sm text-[#755E6F] mt-1">
+            Tap all 6 balloons to reveal our best memories!
+            <span class="font-bold text-[#C96A88] ml-1">(<span id="balloon-count">0</span>/6)</span>
+          </p>
+        </div>
+
+        <!-- Neat 2x3 Grid for Mobile -->
+        <div id="balloons-grid" class="grid grid-cols-2 gap-3 my-1">
+          <!-- Populated via JS -->
+        </div>
+
+        <div id="balloons-done-box" class="hidden pastel-card p-4 text-center">
+          <p class="font-script text-2xl font-bold text-[#C96A88]">All 6 popped! 🎉</p>
+          <p class="text-xs text-[#755E6F] mt-0.5">Every single memory is iconic—just like you.</p>
+        </div>
+
+        <div class="mt-auto pt-2 flex gap-2.5">
+          <button onclick="goToChapter(1)" class="btn-secondary shrink-0 px-4">← Back</button>
+          <button onclick="goToChapter(3)" class="btn-primary">Cake Ceremony 🎂 →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 3: THE 13-CANDLE CAKE CEREMONY
+           ==================================================================== -->
+      <section id="chapter-3" class="chapter-panel hidden flex-1 flex flex-col gap-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FFF1C1] text-[11px] font-bold text-[#3E2F3A] mb-1.5">
+            Chapter 3 • Make a Wish
+          </span>
+          <h2 class="font-display text-2xl text-[#3E2F3A]">13-Candle Cake 🎂</h2>
+          <p id="cake-status-text" class="text-sm text-[#755E6F] mt-1">
+            Tap each candle to blow it out (<span id="candles-out-count">0</span>/13 out)
+          </p>
+        </div>
+
+        <div class="pastel-card px-3 py-6 text-center overflow-hidden">
+          <div class="cake-stage">
+            <!-- 13 Tappable Candles -->
+            <div id="candles-row" class="candles-row"></div>
+
+            <!-- Cake Top Tier -->
+            <div class="cake-top-tier flex items-end justify-center pb-2">
+              <div class="cake-drip-bar"></div>
+              <span class="font-script text-2xl font-bold text-[#3E2F3A] relative z-10">Sharanya ♡</span>
+            </div>
+
+            <!-- Cake Bottom Tier -->
+            <div class="cake-bottom-tier">
+              <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-white drop-shadow-sm">
+                Chapter Thirteen
+              </span>
+              <span class="text-lg mt-0.5">🎀✨</span>
+            </div>
+
+            <!-- Plate -->
+            <div class="cake-plate"></div>
+          </div>
+
+          <div class="mt-5 px-2">
+            <button id="blow-all-btn" onclick="blowOutAllCandles()" class="btn-secondary w-full">
+              Blow Out All Candles 🌬️
+            </button>
+          </div>
+
+          <!-- Wish Revealed Message -->
+          <div id="cake-wish-box" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-br from-[#FFF1C1]/70 via-[#FAD2E1]/60 to-[#E2D4F0]/60 border border-white">
+            <p class="font-script text-2xl font-bold text-[#C96A88]">Make a wish, Sharanya! 🌟</p>
+            <p class="text-xs text-[#3E2F3A] mt-1 leading-relaxed">
+              May your 13th year be filled with endless laughter, Stray Kids joy, hit songs for Rose Venom, delicious Nescafe runs, and the happiest memories ever!
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-auto pt-2 flex gap-2.5">
+          <button onclick="goToChapter(2)" class="btn-secondary shrink-0 px-4">← Back</button>
+          <button onclick="goToChapter(4)" class="btn-primary">Chaos Quiz 💗 →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 4: BEST FRIEND CHAOS QUIZ (4 QUESTIONS)
+           ==================================================================== -->
+      <section id="chapter-4" class="chapter-panel hidden flex-1 flex flex-col gap-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#E2D4F0] text-[11px] font-bold text-[#3E2F3A] mb-1.5">
+            Chapter 4 • Mini Quiz
+          </span>
+          <h2 class="font-display text-2xl text-[#3E2F3A]">Best Friend Chaos Quiz</h2>
+          <p class="text-sm text-[#755E6F] mt-1">Let's see how well you know our iconic friendship!</p>
+        </div>
+
+        <div class="pastel-card p-5 flex-1 flex flex-col justify-center">
+          <!-- Active Question -->
+          <div id="quiz-active">
+            <div class="flex items-center justify-between text-xs font-bold text-[#755E6F] mb-3">
+              <span>Question <span id="quiz-num">1</span> of 4</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FFF1C1] text-[#3E2F3A]">Score: <span id="quiz-score">0</span>/4</span>
+            </div>
+
+            <h3 id="quiz-question" class="text-lg font-extrabold text-[#3E2F3A] leading-snug mb-4"></h3>
+
+            <div id="quiz-options" class="flex flex-col gap-2.5"></div>
+
+            <div id="quiz-feedback" class="hidden mt-4 p-3.5 rounded-2xl bg-[#FFF9F3] border border-[#FAD2E1] text-sm text-[#3E2F3A]">
+              <p id="quiz-feedback-text" class="font-semibold"></p>
+              <button id="quiz-next-btn" onclick="nextQuestion()" class="btn-primary mt-3">
+                Next Question →
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Complete Summary -->
+          <div id="quiz-done" class="hidden text-center py-3">
+            <div class="text-4xl mb-2">🏆✨</div>
+            <h3 class="font-script text-3xl font-bold text-[#C96A88]">Official Result!</h3>
+            <p class="text-sm font-bold text-[#3E2F3A] mt-1">You scored <span id="quiz-final-score">4</span>/4!</p>
+            <p class="text-sm text-[#755E6F] mt-2 leading-relaxed">
+              Certified Stray Kids STAY, Rose Venom co-writer, Gwalior trip legend, Nescafe foodie, and our favorite introvert-turned-extrovert!
+            </p>
+            <button onclick="resetQuiz()" class="btn-secondary mt-4">
+              Play Quiz Again ↻
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-auto pt-2 flex gap-2.5">
+          <button onclick="goToChapter(3)" class="btn-secondary shrink-0 px-4">← Back</button>
+          <button onclick="goToChapter(5)" class="btn-primary">13 Reasons 🌷 →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 5: 13 ICONIC REASONS (RESPONSIVE FLIP CARDS)
+           ==================================================================== -->
+      <section id="chapter-5" class="chapter-panel hidden flex-1 flex flex-col gap-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#D4F0E0] text-[11px] font-bold text-[#3E2F3A] mb-1.5">
+            Chapter 5 • Tap To Flip
+          </span>
+          <h2 class="font-display text-2xl text-[#3E2F3A]">13 Iconic Reasons 🌷</h2>
+          <p class="text-sm text-[#755E6F] mt-1">
+            Tap each card to flip! (<span id="flipped-count">0</span>/13 opened)
+          </p>
+        </div>
+
+        <div id="reasons-grid" class="flip-grid"></div>
+
+        <div class="mt-auto pt-2 flex gap-2.5">
+          <button onclick="goToChapter(4)" class="btn-secondary shrink-0 px-4">← Back</button>
+          <button onclick="goToChapter(6)" class="btn-primary">Final Letter 💌 →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           FINAL CHAPTER: COZY BIRTHDAY LETTER & REPLAY
+           ==================================================================== -->
+      <section id="chapter-6" class="chapter-panel hidden flex-1 flex flex-col gap-4">
+        <div class="text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#FAD2E1] text-[11px] font-bold text-[#3E2F3A] mb-1.5">
+            The Finale • From My Heart
+          </span>
+          <h2 class="font-display text-2xl text-[#3E2F3A]">A Letter For You 💌</h2>
+        </div>
+
+        <div class="pastel-card p-4">
+          <div class="letter-paper p-5">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-[#C96A88]/20">
+              <span class="font-script text-3xl font-bold text-[#C96A88]">Dear Sharanya,</span>
+              <span class="text-[11px] font-bold text-[#755E6F]">Dec 21, 2026</span>
+            </div>
+
+            <div class="font-script text-[22px] text-[#3E2F3A] space-y-3">
+              <p>Happy 13th Birthday, Sharanya!! 🎀</p>
+              <p>You might seem like a quiet introvert to the rest of the world, but with us you're a total extrovert and chaos queen—and honestly, that's the absolute best version of you.</p>
+              <p>From our iconic Gwalior trip for the Space Designing Competition where we had the best time ever, to eating way too much at the Nescafe store, to writing songs together for our group Rose Venom—every memory with you is pure gold.</p>
+              <p>I also love your peak Stray Kids fan energy (true STAY forever!) and yes, I'm still laughing about how you and your friends teamed up to ship me with that guy. 😭</p>
+              <p>I hope your 13th year brings you endless happiness, big dreams, great music, delicious food runs, and all the love in the world.</p>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-[#C96A88]/20">
+              <p class="text-sm font-extrabold text-[#3E2F3A]">Happy 13th Birthday, Sharanya.</p>
+              <p class="font-script text-3xl font-bold text-[#C96A88]">With lots of love, Aamya ♡</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-auto pt-2 flex flex-col gap-2.5">
+          <button onclick="replayJourney()" class="btn-primary">
+            Replay Journey ↻
+          </button>
+          <button onclick="goToChapter(5)" class="btn-secondary w-full">
+            ← Back to 13 Reasons
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-3 px-4 text-center text-[11px] font-semibold text-[#755E6F]/80">
+      The Little World of Sharanya 🎀 • Dec 21, 2026
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: COUNTDOWN, AUDIO, CONFETTI & INTERACTIVE CHAPTERS
+       ========================================================================== -->
+  <script>
+    /* ========================================================================
+       1. APP STATE & DATA
+       ======================================================================== */
+    const TARGET_IST_DATE = new Date("2026-12-21T00:00:00+05:30").getTime();
+
+    const CHAPTER_LABELS = {
+      1: "Chapter 1 of 6 • Welcome",
+      2: "Chapter 2 of 6 • Balloons",
+      3: "Chapter 3 of 6 • Cake",
+      4: "Chapter 4 of 6 • Quiz",
+      5: "Chapter 5 of 6 • 13 Reasons",
+      6: "Chapter 6 of 6 • Letter"
+    };
+
+    const BALLOONS = [
+      { color: "#FAD2E1", stroke: "#D98A9C", tag: "Pop me!", text: "Introvert to the world, total extrovert & chaos queen with us! 😂🎀" },
+      { color: "#E2D4F0", stroke: "#A884D6", tag: "STAY!", text: "Peak Stray Kids fan energy (ultimate STAY)! 🎧✨" },
+      { color: "#FFF1C1", stroke: "#D8B454", tag: "Gwalior!", text: "Our iconic Gwalior trip for the Space Designing Competition! 🚀" },
+      { color: "#D6EAF8", stroke: "#75A8D3", tag: "Nescafe!", text: "Eating way too much at the Nescafe store like it's our job! ☕🥪" },
+      { color: "#D4F0E0", stroke: "#69B58C", tag: "Music!", text: "Writing songs together for our group, Rose Venom! 🌹🎤" },
+      { color: "#FFD6BA", stroke: "#DD9364", tag: "Sus 👀", text: "You & your friends shipping me with that guy! Still unforgettable 😭" }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: "Where do we somehow end up spending all our money eating way too much?",
+        options: [
+          { text: "The Nescafe store! ☕🥪", correct: true, msg: "Spot on! The Nescafe store is practically our second home." },
+          { text: "A fancy 5-star restaurant", correct: false, msg: "Nope—it's always our beloved Nescafe store runs!" },
+          { text: "The school library", correct: false, msg: "Definitely not, we're way too busy snacking at Nescafe!" }
+        ]
+      },
+      {
+        q: "What's the name of our iconic group we write songs for?",
+        options: [
+          { text: "Rose Venom! 🌹🎤", correct: true, msg: "YESSS! Future chart-toppers honestly!" },
+          { text: "Pastel Echo", correct: false, msg: "Cute name, but it's Rose Venom forever! 🌹" },
+          { text: "Midnight Ramen", correct: false, msg: "Haha nope—our iconic group is Rose Venom!" }
+        ]
+      },
+      {
+        q: "Where did we go for the Space Designing Competition and have the best time?",
+        options: [
+          { text: "Gwalior trip! 🚀", correct: true, msg: "Correct! Best trip, best team, and nonstop memories!" },
+          { text: "Jaipur trip", correct: false, msg: "Not quite—it was our iconic Gwalior trip!" },
+          { text: "Shimla trip", correct: false, msg: "Nope! Gwalior holds that crown." }
+        ]
+      },
+      {
+        q: "Who is secretly the biggest extrovert ONLY with us (and peak Stray Kids fan)?",
+        options: [
+          { text: "Sharanya! 🎀🎧", correct: true, msg: "100%! Happy 13th Birthday to our favorite STAY & chaos queen!" },
+          { text: "A random stranger", correct: false, msg: "Definitely not—it's Sharanya!" },
+          { text: "The Nescafe cashier", correct: false, msg: "Close second, but obviously it's Sharanya! 😂" }
+        ]
+      }
+    ];
+
+    const REASONS = [
+      "Introvert to the world, total extrovert & chaos queen with us! 🎀",
+      "Peak Stray Kids fan energy—the ultimate STAY! 🎧",
+      "Writing songs together for our iconic group, Rose Venom! 🌹",
+      "Our unforgettable Gwalior trip for the Space Designing Competition! 🚀",
+      "Eating way too much together at the Nescafe store! ☕",
+      "You & your friends teaming up to ship me with that guy! 😭",
+      "Your amazing creativity in both designing & songwriting! ✨",
+      "The way you turn any ordinary day into a core memory! 💫",
+      "Unfiltered laughs and inside jokes nobody else understands! 😂",
+      "Always bringing the best vibes once extrovert mode unlocks! 🌈",
+      "Being sweet, loyal, and genuinely wonderful underneath the chaos! 💖",
+      "Officially stepping into your iconic 13th year! 🎂",
+      "Simply being Sharanya—happy 13th birthday!! 🎉"
+    ];
+
+    let currentChapter = 1;
+    let poppedBalloons = new Set();
+    let blownCandles = new Set();
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizLocked = false;
+    let flippedCards = new Set();
+
+    /* ========================================================================
+       2. CONFETTI ENGINE (LIGHTWEIGHT HTML5 CANVAS)
+       ======================================================================== */
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let confetti = [];
+    let confettiRaf = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const CONFETTI_COLORS = ["#FAD2E1", "#E2D4F0", "#FFF1C1", "#D4F0E0", "#D6EAF8", "#FFD6BA", "#E6C27A"];
+
+    function burstConfetti(count = 65) {
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * 80,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: 2 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)]
+        });
+      }
+      if (!confettiRaf) tickConfetti();
+    }
+
+    function tickConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.09;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confetti = confetti.filter((p) => p.y < canvas.height + 24);
+      if (confetti.length > 0) {
+        confettiRaf = requestAnimationFrame(tickConfetti);
+      } else {
+        confettiRaf = null;
+      }
+    }
+
+    /* ========================================================================
+       3. WEB AUDIO API "HAPPY BIRTHDAY" MUSIC BOX
+       ======================================================================== */
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteIdx = 0;
+
+    const MELODY = [
+      { f: 261.63, b: 0.75 }, { f: 261.63, b: 0.25 }, { f: 293.66, b: 1 }, { f: 261.63, b: 1 }, { f: 349.23, b: 1 }, { f: 329.63, b: 2 },
+      { f: 261.63, b: 0.75 }, { f: 261.63, b: 0.25 }, { f: 293.66, b: 1 }, { f: 261.63, b: 1 }, { f: 392.00, b: 1 }, { f: 349.23, b: 2 },
+      { f: 261.63, b: 0.75 }, { f: 261.63, b: 0.25 }, { f: 523.25, b: 1 }, { f: 440.00, b: 1 }, { f: 349.23, b: 1 }, { f: 329.63, b: 1 }, { f: 293.66, b: 2 },
+      { f: 466.16, b: 0.75 }, { f: 466.16, b: 0.25 }, { f: 440.00, b: 1 }, { f: 349.23, b: 1 }, { f: 392.00, b: 1 }, { f: 349.23, b: 2.4 }
+    ];
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playNote(freq, durSec) {
+      const ac = getAudioCtx();
+      if (!ac) return;
+      const now = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + durSec * 1.15);
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + durSec * 1.2);
+    }
+
+    function playPopSfx() {
+      try {
+        const ac = getAudioCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function scheduleMusic() {
+      if (!musicPlaying) return;
+      const beatMs = 490;
+      const n = MELODY[noteIdx];
+      playNote(n.f, (n.b * beatMs) / 1000);
+      noteIdx = (noteIdx + 1) % MELODY.length;
+      musicTimer = setTimeout(scheduleMusic, n.b * beatMs);
+    }
+
+    function toggleMusic() {
+      const icon = document.getElementById("music-icon");
+      const text = document.getElementById("music-text");
+      if (!musicPlaying) {
+        getAudioCtx();
+        musicPlaying = true;
+        icon.textContent = "⏸";
+        text.textContent = "Pause";
+        scheduleMusic();
+      } else {
+        musicPlaying = false;
+        clearTimeout(musicTimer);
+        icon.textContent = "🎵";
+        text.textContent = "Play";
+      }
+    }
+
+    /* ========================================================================
+       4. NAVIGATION & PROGRESS
+       ======================================================================== */
+    function goToChapter(num) {
+      currentChapter = num;
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`chapter-${i}`);
+        if (el) el.classList.toggle("hidden", i !== num);
+      }
+
+      document.getElementById("header-chapter-label").textContent = CHAPTER_LABELS[num];
+      document.getElementById("progress-bar").style.width = `${(num / 6) * 100}%`;
+
+      document.querySelectorAll(".step-dot").forEach((dot) => {
+        const s = Number(dot.dataset.step);
+        if (s === num) {
+          dot.className = "step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-[#FAD2E1] text-[#3E2F3A] shadow-xs";
+        } else if (s < num) {
+          dot.className = "step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-[#D4F0E0]/80 text-[#3E2F3A]";
+        } else {
+          dot.className = "step-dot flex-1 py-1 rounded-full text-xs font-bold transition cursor-pointer bg-white/70 text-[#755E6F]";
+        }
+      });
+
+      if (num === 2) renderBalloons();
+      if (num === 3) renderCandles();
+      if (num === 4) renderQuiz();
+      if (num === 5) renderReasons();
+      if (num === 6) burstConfetti(55);
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startJourney() {
+      playPopSfx();
+      burstConfetti(70);
+      goToChapter(2);
+    }
+
+    function replayJourney() {
+      poppedBalloons.clear();
+      blownCandles.clear();
+      quizIdx = 0;
+      quizScore = 0;
+      flippedCards.clear();
+      playPopSfx();
+      burstConfetti(60);
+      goToChapter(1);
+    }
+
+    /* ========================================================================
+       5. CHAPTER 1: LIVE IST COUNTDOWN
+       ======================================================================== */
+    let countdownInterval = null;
+    let celebratedMidnight = false;
+
+    function updateCountdown() {
+      const diff = TARGET_IST_DATE - Date.now();
+      const cdWrap = document.getElementById("countdown-wrapper");
+      const banner = document.getElementById("birthday-banner");
+
+      if (diff <= 0) {
+        cdWrap.classList.add("hidden");
+        banner.classList.remove("hidden");
+        if (!celebratedMidnight) {
+          celebratedMidnight = true;
+          burstConfetti(90);
+        }
+        clearInterval(countdownInterval);
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(d).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(s).padStart(2, "0");
+    }
+
+    /* ========================================================================
+       6. CHAPTER 2: BALLOON POPPING (6 BALLOONS, 2x3 MOBILE GRID)
+       ======================================================================== */
+    function renderBalloons() {
+      const grid = document.getElementById("balloons-grid");
+      grid.innerHTML = "";
+      document.getElementById("balloon-count").textContent = poppedBalloons.size;
+
+      BALLOONS.forEach((b, i) => {
+        const cell = document.createElement("div");
+        cell.className = "min-h-[128px] flex items-center justify-center";
+
+        if (!poppedBalloons.has(i)) {
+          const dur = (3.2 + (i % 3) * 0.45).toFixed(2) + "s";
+          const del = (i * 0.25).toFixed(2) + "s";
+          cell.innerHTML = `
+            <button
+              onclick="popBalloon(${i}, this)"
+              style="--b-dur:${dur}; --b-del:${del};"
+              class="balloon-wrap relative flex flex-col items-center justify-center p-1 cursor-pointer focus:outline-none"
+              aria-label="Pop balloon ${i + 1}"
+            >
+              <svg class="w-20 h-24 drop-shadow-sm" viewBox="0 0 100 120">
+                <ellipse cx="50" cy="46" rx="36" ry="42" fill="${b.color}" stroke="${b.stroke}" stroke-width="2.5"/>
+                <ellipse cx="36" cy="30" rx="8" ry="13" transform="rotate(-22 36 30)" fill="#FFFFFF" opacity="0.6"/>
+                <polygon points="45,88 55,88 50,95" fill="${b.stroke}"/>
+                <path d="M50 95 Q44 106 52 117" stroke="${b.stroke}" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="absolute top-9 text-[11px] font-extrabold text-[#3E2F3A] pointer-events-none">${b.tag}</span>
+            </button>
+          `;
+        } else {
+          cell.innerHTML = `
+            <div class="w-full h-full rounded-2xl bg-white/95 border border-white shadow-sm p-3 flex flex-col items-center justify-center text-center">
+              <span class="text-sm mb-1">✨</span>
+              <p class="text-[12px] font-semibold text-[#3E2F3A] leading-snug">${b.text}</p>
+            </div>
+          `;
+        }
+        grid.appendChild(cell);
+      });
+
+      document.getElementById("balloons-done-box").classList.toggle("hidden", poppedBalloons.size < BALLOONS.length);
+    }
+
+    function popBalloon(idx, el) {
+      if (poppedBalloons.has(idx)) return;
+      playPopSfx();
+      el.classList.add("balloon-popped-anim");
+      burstConfetti(22);
+      setTimeout(() => {
+        poppedBalloons.add(idx);
+        renderBalloons();
+        if (poppedBalloons.size === BALLOONS.length) burstConfetti(70);
+      }, 240);
+    }
+
+    /* ========================================================================
+       7. CHAPTER 3: 13-CANDLE CSS CAKE CEREMONY
+       ======================================================================== */
+    const CANDLE_STRIPES = ["#FAD2E1", "#C6A9E4", "#A9D6F5", "#9ED9BA", "#F9C784"];
+
+    function renderCandles() {
+      const row = document.getElementById("candles-row");
+      row.innerHTML = "";
+      document.getElementById("candles-out-count").textContent = blownCandles.size;
+
+      for (let i = 0; i < 13; i++) {
+        const isOut = blownCandles.has(i);
+        const candle = document.createElement("div");
+        candle.className = `candle ${isOut ? "out" : ""}`;
+        candle.style.setProperty("--c-stripe", CANDLE_STRIPES[i % CANDLE_STRIPES.length]);
+        candle.setAttribute("aria-label", `Candle ${i + 1}`);
+        candle.innerHTML = `
+          <div class="candle-wick"></div>
+          <div class="candle-flame"></div>
+        `;
+        candle.onclick = () => blowCandle(i, candle);
+        row.appendChild(candle);
+      }
+
+      const allOut = blownCandles.size === 13;
+      document.getElementById("cake-wish-box").classList.toggle("hidden", !allOut);
+      document.getElementById("blow-all-btn").classList.toggle("hidden", allOut);
+      if (allOut) {
+        document.getElementById("cake-status-text").textContent = "All 13 candles blown out! 🎉";
+      } else {
+        document.getElementById("cake-status-text").innerHTML = `Tap each candle to blow it out (<span id="candles-out-count">${blownCandles.size}</span>/13 out)`;
+      }
+    }
+
+    function blowCandle(idx, el) {
+      if (blownCandles.has(idx)) return;
+      blownCandles.add(idx);
+      playPopSfx();
+      el.classList.add("out");
+
+      const smoke = document.createElement("div");
+      smoke.className = "smoke-puff";
+      el.appendChild(smoke);
+      setTimeout(() => smoke.remove(), 860);
+
+      document.getElementById("candles-out-count").textContent = blownCandles.size;
+      if (blownCandles.size === 13) {
+        burstConfetti(85);
+        document.getElementById("cake-wish-box").classList.remove("hidden");
+        document.getElementById("blow-all-btn").classList.add("hidden");
+        document.getElementById("cake-status-text").textContent = "All 13 candles blown out! 🎉";
+      }
+    }
+
+    function blowOutAllCandles() {
+      const candles = document.querySelectorAll("#candles-row .candle");
+      candles.forEach((c, idx) => {
+        if (!blownCandles.has(idx)) {
+          setTimeout(() => blowCandle(idx, c), idx * 45);
+        }
+      });
+    }
+
+    /* ========================================================================
+       8. CHAPTER 4: BEST FRIEND CHAOS QUIZ
+       ======================================================================== */
+    function renderQuiz() {
+      const active = document.getElementById("quiz-active");
+      const done = document.getElementById("quiz-done");
+
+      if (quizIdx >= QUIZ_QUESTIONS.length) {
+        active.classList.add("hidden");
+        done.classList.remove("hidden");
+        document.getElementById("quiz-final-score").textContent = quizScore;
+        burstConfetti(60);
+        return;
+      }
+
+      active.classList.remove("hidden");
+      done.classList.add("hidden");
+      quizLocked = false;
+
+      const item = QUIZ_QUESTIONS[quizIdx];
+      document.getElementById("quiz-num").textContent = quizIdx + 1;
+      document.getElementById("quiz-score").textContent = quizScore;
+      document.getElementById("quiz-question").textContent = item.q;
+      document.getElementById("quiz-feedback").classList.add("hidden");
+
+      const optsEl = document.getElementById("quiz-options");
+      optsEl.innerHTML = "";
+      item.options.forEach((opt, oIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "min-h-[48px] w-full text-left px-4 py-3 rounded-2xl bg-[#FFF9F3] border border-[#FAD2E1] text-sm font-bold text-[#3E2F3A] active:scale-[0.98] transition cursor-pointer";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectAnswer(oIdx, btn);
+        optsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(oIdx, btnEl) {
+      if (quizLocked) return;
+      quizLocked = true;
+      playPopSfx();
+
+      const item = QUIZ_QUESTIONS[quizIdx];
+      const chosen = item.options[oIdx];
+      if (chosen.correct) {
+        quizScore++;
+        btnEl.classList.remove("bg-[#FFF9F3]", "border-[#FAD2E1]");
+        btnEl.classList.add("bg-[#D4F0E0]", "border-[#69B58C]");
+      } else {
+        btnEl.classList.remove("bg-[#FFF9F3]", "border-[#FAD2E1]");
+        btnEl.classList.add("bg-[#FAD2E1]", "border-[#C96A88]");
+      }
+
+      document.getElementById("quiz-score").textContent = quizScore;
+      document.getElementById("quiz-feedback-text").textContent = chosen.msg;
+      document.getElementById("quiz-next-btn").textContent =
+        quizIdx + 1 < QUIZ_QUESTIONS.length ? "Next Question →" : "See Final Result ✨";
+      document.getElementById("quiz-feedback").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      quizIdx++;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      renderQuiz();
+    }
+
+    /* ========================================================================
+       9. CHAPTER 5: 13 ICONIC REASONS (FLIP CARDS)
+       ======================================================================== */
+    const CARD_BG = [
+      "linear-gradient(135deg, #FAD2E1, #E2D4F0)",
+      "linear-gradient(135deg, #FFF1C1, #FFD6BA)",
+      "linear-gradient(135deg, #D6EAF8, #D4F0E0)",
+      "linear-gradient(135deg, #E2D4F0, #FAD2E1)"
+    ];
+    const CARD_ICONS = ["🎀", "🌷", "✨", "🎧", "🌹", "☕", "🚀"];
+
+    function renderReasons() {
+      const grid = document.getElementById("reasons-grid");
+      grid.innerHTML = "";
+      document.getElementById("flipped-count").textContent = flippedCards.size;
+
+      REASONS.forEach((reason, i) => {
+        const card = document.createElement("div");
+        card.className = `flip-card ${flippedCards.has(i) ? "flipped" : ""}`;
+        card.onclick = () => {
+          playPopSfx();
+          if (flippedCards.has(i)) {
+            flippedCards.delete(i);
+            card.classList.remove("flipped");
+          } else {
+            flippedCards.add(i);
+            card.classList.add("flipped");
+          }
+          document.getElementById("flipped-count").textContent = flippedCards.size;
+        };
+
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face" style="background:${CARD_BG[i % CARD_BG.length]};">
+              <span class="text-xl mb-1">${CARD_ICONS[i % CARD_ICONS.length]}</span>
+              <span class="text-2xl font-extrabold text-[#3E2F3A]">${String(i + 1).padStart(2, "0")}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#755E6F] mt-1">Tap</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="text-[10px] font-extrabold text-[#C96A88] mb-1">#${i + 1}</span>
+              <p class="text-[11px] font-semibold text-[#3E2F3A] leading-snug">${reason}</p>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       10. INIT
+       ======================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      goToChapter(1);
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
